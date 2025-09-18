@@ -16,5 +16,5 @@ export const fetchLukeSkywalker = async (): Promise<LukeSkywalker> => {
     }
   );
 
-  return data;
+  return data as LukeSkywalker;
 };

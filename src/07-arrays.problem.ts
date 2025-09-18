@@ -1,9 +1,13 @@
+import { array } from "zod";
+
 interface User {
   id: number;
   firstName: string;
   lastName: string;
   role: "admin" | "user" | "super-admin";
-  posts: Post;
+  posts: Post[];
+  // or
+  // posts: Array<Post>
 }
 
 interface Post {
