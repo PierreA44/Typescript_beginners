@@ -6,7 +6,22 @@ const tryCatchDemo = (state: "fail" | "succeed") => {
       throw new Error("Failure!");
     }
   } catch (e) {
-    return e.message;
+    if (e instanceof Error) {
+      return e.message;
+    }
+
+    /* or
+    
+    catch (e) {
+      return (e as Error).message;
+    }
+    
+    or
+
+    catch(e : any) {
+    return e.message  
+    }
+    */
   }
 };
 

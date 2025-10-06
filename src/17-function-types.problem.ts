@@ -3,7 +3,17 @@ import { Equal, Expect } from "./helpers/type-utils";
 /**
  * How do we type onFocusChange?
  */
-const addListener = (onFocusChange: unknown) => {
+const addListener = (onFocusChange: (isFocused: boolean) => void) => {
+
+/**
+ * or create a type :
+ * type : FocusListener : (isFocused : boolean) => void;
+ * 
+ * and 
+ * 
+ * const addListener = (onFocusChange: FocusListener) =>  {...
+ */
+
   window.addEventListener("focus", () => {
     onFocusChange(true);
   });
